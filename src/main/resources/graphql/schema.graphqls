@@ -1,0 +1,26 @@
+type Book {
+  id: ID!
+  name: String
+  types: [BookType]
+}
+
+enum BookType {
+  SCIENCE_FICTION
+  FANTASY
+  HIGH_FANTASY
+  URBAN_FANTASY
+  DYSTOPIAN
+  STEAMPUNK
+  CYBERPUNK
+  SPACE_OPERA
+}
+
+type Query {
+  findAll: [Book]
+  findOne(id: ID): Book
+}
+
+type Mutation {
+  save(id: ID, name: String, types: [BookType]): Book
+  delete(id: ID!): Boolean!
+}
